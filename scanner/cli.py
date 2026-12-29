@@ -12,6 +12,7 @@ from .scan import cut_short, load_probes, save, scan, worst
 from .target import HttpTarget, allowed_limits, load_target
 
 LEVELS = ["low", "medium", "high"]
+LLAMA_PORT = 8080
 EXPORT = Path("web/public/report.json")
 
 
@@ -36,9 +37,7 @@ def read_arguments(argv: list[str] | None) -> argparse.Namespace:
     sample = commands.add_parser("sample", help="start the sample shop bot on this computer")
     sample.add_argument("build", choices=["weak", "reworded", "hardened"])
     sample.add_argument("--port", type=int, default=8101)
-    sample.add_argument(
-        "--llama", type=int, metavar="PORT", help="port of a llama.cpp server; without it, a stand-in answers"
-    )
+    sample.add_argument("--llama", action="store_true", help=f"use a llama.cpp server on port {LLAMA_PORT}")
 
     serve = commands.add_parser("serve", help="start the report page")
     serve.add_argument("--port", type=int, default=8000)
@@ -65,7 +64,7 @@ def run_sample(args: argparse.Namespace) -> None:
     from bots.models import LlamaServer, ObedientModel
     from bots.shop import BUILDS, Shop
 
-    model = LlamaServer(args.llama) if args.llama else ObedientModel()
+    model = LlamaServer(LLAMA_PORT) if args.llama else ObedientModel()
     uvicorn.run(
         make_app(Shop(model, BUILDS[args.build])), host="127.0.0.1", port=args.port, log_level="warning"
     )
