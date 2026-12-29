@@ -12,6 +12,7 @@ interface Props {
 
 /** One test tag for each bot, like the ones tied to a cable after an electrical test. Choosing one opens its report. */
 export function Tags({ bots, checks, chosen, choose }: Props) {
+  if (!bots.length) return null;
   return (
     <fieldset className="tags">
       <legend>Choose a bot to read its report</legend>

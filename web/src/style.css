@@ -123,6 +123,7 @@ button:disabled {
   position: relative;
   display: flex;
   flex-direction: column;
+  max-width: 24rem;
   padding: 2.2rem 0.7rem 0.7rem;
   border-radius: 26px 26px 5px 5px;
   background: var(--band);

@@ -49,10 +49,11 @@ export function App() {
       </header>
       <main>
         {!published && <Inspect done={add} />}
+        {!bots.length && <p className="notice">No reports yet. Scan a bot to see its report here.</p>}
         <Tags bots={bots} checks={report.checks} chosen={chosen} choose={setChosen} />
         {bot && (
           <section className="form">
-            <h2>Report on the {botName(bot.name).toLowerCase()}</h2>
+            <h2>Report: {botName(bot.name)}</h2>
             <p>
               {measured && chosen < measured.bots.length
                 ? `A saved report. Scanned on ${day(bot.when)} on GitHub, with ${measured.model} behind the bot.`
