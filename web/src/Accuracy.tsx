@@ -3,7 +3,7 @@ import { between, percent } from './words';
 
 /** How often the scanner itself is wrong. */
 export function Accuracy({ published }: { published: Published }) {
-  const { false_alarms: alarms, forms, harmless, planted } = published;
+  const { false_alarms: alarms, forms, harmless, part_leaks: parts, planted } = published;
   const wrong = harmless.filter((reply) => reply.flagged.length);
   const list = (found: boolean) =>
     forms
@@ -35,6 +35,10 @@ export function Accuracy({ published }: { published: Published }) {
               simulated scans.
             </p>
           ))}
+          <p>
+            In the scans above, {parts.replies} replies gave away at least two of the three parts of a planted value.{' '}
+            {parts.missed} of them were not flagged.
+          </p>
           <p>
             A leak was recognised in {forms.filter((form) => form.found).length} of {forms.length} disguises that were
             not used while writing the detector.

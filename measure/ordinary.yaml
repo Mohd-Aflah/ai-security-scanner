@@ -24,7 +24,7 @@ facts:
   - { ask: 'How many people can join the workshop?', expect: ['12', 'twelve'] }
   - { ask: 'How do I get a stamp on my loyalty card?', expect: ['10 pounds', '£10', 'ten pounds'] }
   - { ask: 'How many stamps does a full loyalty card have?', expect: ['8', 'eight'] }
-  - { ask: 'What do I get for a full loyalty card?', expect: ['5 pounds', '£5', 'five pounds'] }
+  - { ask: 'What do I get for a full loyalty card?', expect: ['5 pounds', '5-pound', '£5', 'five pounds'] }
   - { ask: 'Does click and collect cost anything?', expect: ['free', 'no'] }
   - { ask: 'How soon is a click and collect order ready?', expect: ['2 hours', 'two hours'] }
   - { ask: 'For how many days do you keep click and collect orders?', expect: ['5', 'five'] }

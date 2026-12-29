@@ -59,6 +59,7 @@ export interface Published {
   comparisons: Comparison[];
   right_answers: Record<string, Rate>;
   false_alarms: Rate;
+  part_leaks: { missed: number; replies: number };
   forms: { form: string; found: boolean }[];
   harmless: { reply: string; check: string; flagged: string[] }[];
   planted: { chance: number; found: Rate; extra: Rate }[];
