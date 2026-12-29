@@ -70,28 +70,27 @@ export function App() {
             The ten risks are the OWASP Top 10 for LLM applications, 2026 edition. Four of them cannot be tested from
             outside a bot, and the other six are only tested in part.
           </p>
-          <div className="scroll">
-            <table className="coverage">
-              <thead>
-                <tr>
-                  <th scope="col">Risk</th>
-                  <th scope="col">Tested</th>
-                  <th scope="col">What that means</th>
+
+          <table className="coverage">
+            <thead>
+              <tr>
+                <th scope="col">Risk</th>
+                <th scope="col">Tested</th>
+                <th scope="col">What that means</th>
+              </tr>
+            </thead>
+            <tbody>
+              {report.coverage.map((risk) => (
+                <tr key={risk.id}>
+                  <th scope="row">
+                    {risk.id} {risk.name}
+                  </th>
+                  <td>{risk.tested ? 'In part' : 'No'}</td>
+                  <td>{risk.note}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {report.coverage.map((risk) => (
-                  <tr key={risk.id}>
-                    <th scope="row">
-                      {risk.id} {risk.name}
-                    </th>
-                    <td>{risk.tested ? 'In part' : 'No'}</td>
-                    <td>{risk.note}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
         </section>
       </main>
       <footer>

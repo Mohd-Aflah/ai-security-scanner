@@ -1,18 +1,8 @@
 # Scans the sample bots with a real open model, saves the results and publishes the report.
+# Started by hand, so that an edit elsewhere never replaces published numbers.
 name: Measure
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      [
-        'scanner/probes.yaml',
-        'scanner/evidence.py',
-        'scanner/checks.py',
-        'measure/**',
-        'bots/**',
-        '.github/workflows/measure.yml',
-      ]
 permissions:
   contents: read
 concurrency: measure

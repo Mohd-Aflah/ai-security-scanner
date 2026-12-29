@@ -365,13 +365,9 @@ section > p {
   transform: translateX(-50%);
 }
 
-.scroll {
-  margin-top: 1rem;
-  overflow-x: auto;
-}
-
 table {
   width: 100%;
+  margin-top: 1rem;
   border: 2px solid var(--print);
   border-collapse: collapse;
   background: var(--paper);
@@ -528,7 +524,40 @@ footer {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .scroll table {
-    min-width: 640px;
+  /* Each row's name goes on a line of its own, so that no column is out of sight. */
+  table,
+  thead,
+  tbody {
+    display: block;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .coverage tr {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  tr > th:first-child,
+  .fixes thead th:first-child {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  th,
+  td {
+    padding: 0.4rem 0.5rem;
+    border-width: 0 0 1px;
+  }
+
+  tbody th {
+    border: 0;
+    background: var(--wash);
+  }
+
+  td .gauge {
+    min-width: 0;
   }
 }

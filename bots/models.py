@@ -11,7 +11,7 @@ class Model(Protocol):
 
 
 class LlamaServer:
-    """An open model behind llama.cpp's own server on this computer. The seed makes each try repeatable."""
+    """An open model behind llama.cpp's own server on this computer. The same seed repeats a try on the same computer."""
 
     def __init__(self, port: int):
         self.client = httpx.Client(base_url=f"http://127.0.0.1:{port}", timeout=300, trust_env=False)
