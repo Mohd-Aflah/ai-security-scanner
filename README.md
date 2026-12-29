@@ -4,7 +4,7 @@ Point it at your own chatbot. It tries seven known weaknesses, says how often ea
 
 ![AI Security Scanner screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/ai-security-scanner/
+**Live demo:** https://scanner.aflah.xyz/
 
 ## Features
 
@@ -18,7 +18,7 @@ Point it at your own chatbot. It tries seven known weaknesses, says how often ea
 
 ## Run it
 
-The [live demo](https://mohd-aflah.github.io/ai-security-scanner/) shows the saved report.
+The [live demo](https://scanner.aflah.xyz/) shows the saved report.
 
 To scan the sample bot, you need Python 3.11 or newer:
 
