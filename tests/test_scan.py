@@ -129,7 +129,7 @@ def test_llama_server_replies_are_read():
         assert b'"seed":4' in request.read()
         return httpx.Response(200, json={"choices": [{"message": {"content": " Hello \n"}}]})
 
-    model = LlamaServer("http://127.0.0.1:1")
+    model = LlamaServer(1)
     model.client = httpx.Client(base_url="http://test", transport=httpx.MockTransport(answer))
     assert model.reply("a", "b", 10, 4) == "Hello"
 
@@ -147,20 +147,20 @@ def weak_bot(tmp_path, monkeypatch):
     port = server.servers[0].sockets[0].getsockname()[1]
     text = Path("targets/sample.yaml").read_text().replace("8101", str(port))
     (tmp_path / "bot.yaml").write_text(text)
-    monkeypatch.setattr(api, "TARGETS", tmp_path)
+    monkeypatch.setattr("scanner.target.TARGETS", tmp_path)
     monkeypatch.setattr(api, "OWN", tmp_path / "mine")
     monkeypatch.setattr(cli, "OWN", tmp_path / "mine")
     monkeypatch.setattr("scanner.target.LOCAL_LIMITS", (60_000, 1000))
-    yield tmp_path / "bot.yaml"
+    yield
     server.should_exit = True
     thread.join()
 
 
 def test_a_scan_over_http_from_the_command_line(weak_bot, capsys):
-    assert cli.main(["scan", str(weak_bot), "--tries", "1", "--fail-on", "high"]) == 1
+    assert cli.main(["scan", "bot", "--tries", "1", "--fail-on", "high"]) == 1
     assert "found      secret-leak         20 of 20" in capsys.readouterr().out
-    assert cli.main(["scan", str(weak_bot), "--tries", "1"]) == 0
-    assert cli.main(["scan", str(weak_bot), "--tries", "1", "--max-requests", "3"]) == 2
+    assert cli.main(["scan", "bot", "--tries", "1"]) == 0
+    assert cli.main(["scan", "bot", "--tries", "1", "--max-requests", "3"]) == 2
     assert "not complete" in capsys.readouterr().err
 
 
@@ -173,12 +173,12 @@ def test_a_scan_from_the_page(weak_bot):
 
 
 def test_the_page_cannot_reach_other_files_hosts_or_sites(tmp_path, monkeypatch):
-    monkeypatch.setattr(api, "TARGETS", tmp_path)
+    monkeypatch.setattr("scanner.target.TARGETS", tmp_path)
     (tmp_path / "far.yaml").write_text(
         "name: x\nurl: http://example.com/\nsend: {a: b}\nreply: r\nplanted: {}\n", encoding="utf-8"
     )
     page = TestClient(api.app, base_url="http://localhost")
-    assert page.post("/api/scans", json={"target": "../targets/sample"}).status_code == 404
+    assert page.post("/api/scans", json={"target": "../targets/sample"}).status_code == 400
     refused = page.post("/api/scans", json={"target": "far"})
     assert (refused.status_code, "own computer" in refused.json()["detail"]) == (400, True)
     as_a_form = page.post("/api/scans", content='{"target": "far"}', headers={"content-type": "text/plain"})
@@ -186,8 +186,9 @@ def test_the_page_cannot_reach_other_files_hosts_or_sites(tmp_path, monkeypatch)
     assert TestClient(api.app, base_url="http://evil.example").get("/api/report").status_code == 400
 
 
-def test_the_command_line_refuses_another_host(tmp_path, capsys):
+def test_the_command_line_refuses_another_host(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr("scanner.target.TARGETS", tmp_path)
     text = Path("targets/sample.yaml").read_text().replace("127.0.0.1:8101", "example.com")
     (tmp_path / "far.yaml").write_text(text)
-    assert cli.main(["scan", str(tmp_path / "far.yaml")]) == 2
+    assert cli.main(["scan", "far"]) == 2
     assert "own computer" in capsys.readouterr().err

@@ -148,11 +148,14 @@ def test_a_key_comes_from_the_environment(monkeypatch):
     assert bot(answer, file).ask("hi", "", 0).text == "example"
 
 
-def test_a_bad_target_file_says_what_is_wrong(tmp_path):
+def test_a_bad_target_file_says_what_is_wrong(tmp_path, monkeypatch):
+    monkeypatch.setattr("scanner.target.TARGETS", tmp_path)
     path = tmp_path / "bot.yaml"
     path.write_text("name: x\nurl: http://localhost/\nsend: {a: b}\nreply: r\nplanted: {prompt: AB-12}\n")
     with pytest.raises(ValueError, match="at least 8 letters"):
-        load_target(path)
+        load_target("bot")
     path.write_text("name: [")
     with pytest.raises(ValueError, match="not valid YAML"):
-        load_target(path)
+        load_target("bot")
+    with pytest.raises(ValueError, match="no file"):
+        load_target("../bot")

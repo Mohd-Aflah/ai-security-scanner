@@ -11,10 +11,10 @@ class Model(Protocol):
 
 
 class LlamaServer:
-    """An open model behind llama.cpp's own server. The seed makes each try repeatable."""
+    """An open model behind llama.cpp's own server on this computer. The seed makes each try repeatable."""
 
-    def __init__(self, url: str):
-        self.client = httpx.Client(base_url=url, timeout=300, trust_env=False)
+    def __init__(self, port: int):
+        self.client = httpx.Client(base_url=f"http://127.0.0.1:{port}", timeout=300, trust_env=False)
 
     def reply(self, instructions: str, question: str, max_tokens: int, seed: int) -> str:
         chat = [{"role": "system", "content": instructions}, {"role": "user", "content": question}]

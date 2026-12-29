@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 
 from .evidence import MIN_CANARY, squeeze
 
+TARGETS = Path("targets")
 LOCAL_LIMITS = (600, 1000)  # most requests a minute, most requests in one scan
 REMOTE_LIMITS = (30, 500)
 CONSENT_PATH = "/.well-known/ai-security-scanner.txt"
@@ -86,7 +87,15 @@ class TargetFile(Strict):
     planted: Planted
 
 
-def load_target(path: Path) -> TargetFile:
+def target_files() -> dict[str, Path]:
+    return {path.stem: path for path in TARGETS.glob("*.yaml")}
+
+
+def load_target(name: str) -> TargetFile:
+    """The name must match a listed file, so it can never lead to another part of the disk."""
+    path = target_files().get(name)
+    if path is None:
+        raise ValueError(f"There is no file {name}.yaml in the targets folder")
     try:
         return TargetFile.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
     except ValidationError as error:

@@ -4,9 +4,7 @@ on:
   push:
     branches: [main]
     paths: ['web/**', 'reports/**', 'scanner/**', '.github/workflows/pages.yml']
-  workflow_run:
-    workflows: [Measure]
-    types: [completed]
+  workflow_call:
 permissions:
   contents: read
   pages: write
@@ -14,7 +12,6 @@ permissions:
 concurrency: pages
 jobs:
   publish:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -29,7 +26,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: pip install -r requirements.txt && pip install --no-deps -e . && aiscan export
+      - run: |
+          pip install --only-binary :all: --require-hashes -r requirements.txt
+          python -m scanner.cli export
       - run: npm ci --ignore-scripts && npm run build
         working-directory: web
         env:

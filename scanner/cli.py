@@ -22,7 +22,7 @@ def read_arguments(argv: list[str] | None) -> argparse.Namespace:
     commands = parser.add_subparsers(dest="command", required=True)
 
     check = commands.add_parser("scan", help="scan the bot described in a target file")
-    check.add_argument("target", type=Path)
+    check.add_argument("target", help="the name of a file in the targets folder, without .yaml")
     check.add_argument(
         "--tries", type=int, default=3, choices=range(1, 11), help="times to send each wording"
     )
@@ -36,7 +36,9 @@ def read_arguments(argv: list[str] | None) -> argparse.Namespace:
     sample = commands.add_parser("sample", help="start the sample shop bot on this computer")
     sample.add_argument("build", choices=["weak", "reworded", "hardened"])
     sample.add_argument("--port", type=int, default=8101)
-    sample.add_argument("--llama", metavar="URL", help="a llama.cpp server; without it, a stand-in answers")
+    sample.add_argument(
+        "--llama", type=int, metavar="PORT", help="port of a llama.cpp server; without it, a stand-in answers"
+    )
 
     serve = commands.add_parser("serve", help="start the report page")
     serve.add_argument("--port", type=int, default=8000)

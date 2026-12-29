@@ -13,9 +13,9 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .scan import details, load_probes, save, scan
-from .target import HttpTarget, allowed_limits, load_target
+from .target import HttpTarget, allowed_limits, load_target, target_files
 
-TARGETS, OWN = Path("targets"), Path("reports/mine")
+OWN = Path("reports/mine")
 PUBLISHED = Path("reports/published.json")
 
 app = FastAPI(title="AI Security Scanner", version="1.0.0")
@@ -25,7 +25,6 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost
 
 class ScanRequest(BaseModel):
     target: Annotated[str, Field(max_length=100)]
-    tries: Annotated[int, Field(ge=1, le=5)] = 1
 
 
 def everything() -> dict[str, Any]:
@@ -43,22 +42,19 @@ def get_report() -> dict[str, Any]:
 
 @app.get("/api/targets")
 def list_targets() -> list[str]:
-    return sorted(path.stem for path in TARGETS.glob("*.yaml"))
+    return sorted(target_files())
 
 
 @app.post("/api/scans")
 def start_scan(request: ScanRequest) -> dict[str, Any]:
-    """The name must match a listed file, so a request cannot reach other files or addresses."""
-    files = {path.stem: path for path in TARGETS.glob("*.yaml")}
-    if request.target not in files:
-        raise HTTPException(404, "No target file has that name")
+    """Sends each wording once, so that the page does not wait long."""
     try:
-        file = load_target(files[request.target])
+        file = load_target(request.target)
         limits = allowed_limits(file.url, permission=False, per_minute=None, max_requests=None)
         target = HttpTarget(file, limits)
     except ValueError as error:
         raise HTTPException(400, str(error)) from error
-    report = scan(file.name, "", target, file.planted, load_probes(), request.tries)
+    report = scan(file.name, "", target, file.planted, load_probes(), tries=1)
     save(report, OWN)
     return report
 

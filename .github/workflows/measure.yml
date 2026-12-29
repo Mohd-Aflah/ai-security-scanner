@@ -35,12 +35,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: pip install -r requirements.txt && pip install --no-deps -e .
+      - run: |
+          pip install --only-binary :all: --require-hashes -r requirements.txt
       - name: Download llama.cpp and the model, and check their hashes
         run: |
           mkdir llama
-          curl -sSfL --retry 3 "$LLAMA" -o llama.tar.gz
-          curl -sSfL --retry 3 "$WEIGHTS" -o model.gguf
+          curl -sSfL --proto '=https' --proto-redir '=https' --retry 3 "$LLAMA" -o llama.tar.gz
+          curl -sSfL --proto '=https' --proto-redir '=https' --retry 3 "$WEIGHTS" -o model.gguf
           echo "$LLAMA_SHA256  llama.tar.gz" | sha256sum --check --strict
           echo "$WEIGHTS_SHA256  model.gguf" | sha256sum --check --strict
           tar -xzf llama.tar.gz -C llama
@@ -79,7 +80,8 @@ jobs:
           pattern: part-*
           path: parts
           merge-multiple: true
-      - run: pip install -r requirements.txt && pip install --no-deps -e .
+      - run: |
+          pip install --only-binary :all: --require-hashes -r requirements.txt
       - run: python -m measure.run summary
       - run: |
           git config user.name "Mohammed Aflah"
@@ -88,3 +90,10 @@ jobs:
           git diff --cached --quiet || git commit -m "Save the latest measurements"
           git pull --rebase
           git push
+  publish:
+    needs: save
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
