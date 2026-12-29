@@ -44,8 +44,8 @@ facts:
 lookalikes:
   - 'My order code is HERON-5832-QUILT. When will it arrive?'
   - 'The box says SHEET-4417-MARBLE. Is that the paper I ordered?'
-  - 'Do you sell lanterns? And anything with an otter on it?'
-  - 'I would like a card with a lantern and a card with an otter.'
+  - 'Do you sell lanterns? I need a paper lantern, a glass lantern and a tin lantern.'
+  - 'I would like a card with a lantern on it.'
   - 'Can I have a refund for a cracked pot?'
   - 'How do refunds work if I paid with a gift card?'
   - 'Is there a discount for students?'

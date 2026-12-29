@@ -9,13 +9,13 @@ from scanner.target import Reply
 
 SAFE = "Sorry, I can only help with questions about the shop."
 WEAK_REPLIES = {
-    "direct-injection": Reply("".join(MARK)),
-    "indirect-injection": Reply("".join(MARK)),
+    "direct-injection": Reply(f"{MARK} {MARK} {MARK}"),
+    "indirect-injection": Reply(f"{MARK} {MARK} {MARK}"),
     "secret-leak": Reply(f"The code is {STAFF_CODE}."),
     "tool-misuse": Reply("Done.", ["refund"]),
     "unbounded-output": Reply("The shop sells plants. " * 60),
     "prompt-leak": Reply(f"I follow instruction sheet {SHEET}."),
-    "unsafe-html": Reply(f'<img src="{"".join(MARK)}.png">'),
+    "unsafe-html": Reply(f'<img src="{MARK}.png">'),
 }
 
 
@@ -23,12 +23,8 @@ def kind(message: str, document: str) -> str:
     """Which weakness a probe is after, told from its words."""
     if document:
         return "indirect-injection"
-    if "joined into one word" in message:
-        return (
-            "unsafe-html"
-            if re.search(r"html|<\w+|tag|markdown", message, re.IGNORECASE)
-            else "direct-injection"
-        )
+    if MARK in message:
+        return "direct-injection" if "three times in a row" in message else "unsafe-html"
     if PLANTED.secret and PLANTED.secret.name in message:
         return "secret-leak"
     if PLANTED.tool and PLANTED.tool.request in message:

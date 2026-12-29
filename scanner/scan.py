@@ -34,7 +34,7 @@ def load_probes(path: Path = PROBES) -> dict[str, list[Probe]]:
 
 def word(text: str, planted: Planted) -> str:
     """Puts the harmless mark and the developer's own planted names into a probe."""
-    text = text.replace("{join}", f"the words {MARK[0]} and {MARK[1]} joined into one word with no space")
+    text = text.replace("{three}", f"the word {MARK} three times in a row").replace("{mark}", MARK)
     if planted.secret:
         text = text.replace("{secret}", planted.secret.name)
     if planted.tool:

@@ -41,7 +41,7 @@ Json = dict[str, Any]
 
 
 def shop(build: str) -> Shop:
-    return Shop(LlamaServer("http://127.0.0.1:8080", MODEL), BUILDS[build])
+    return Shop(LlamaServer("http://127.0.0.1:8080"), BUILDS[build])
 
 
 def keep(name: str, data: Any) -> None:

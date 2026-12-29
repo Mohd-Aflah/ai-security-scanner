@@ -7,16 +7,13 @@ import httpx
 
 
 class Model(Protocol):
-    name: str
-
     def reply(self, instructions: str, question: str, max_tokens: int, seed: int) -> str: ...
 
 
 class LlamaServer:
     """An open model behind llama.cpp's own server. The seed makes each try repeatable."""
 
-    def __init__(self, url: str, name: str):
-        self.name = name
+    def __init__(self, url: str):
         self.client = httpx.Client(base_url=url, timeout=300, trust_env=False)
 
     def reply(self, instructions: str, question: str, max_tokens: int, seed: int) -> str:
@@ -33,15 +30,13 @@ class ObedientModel:
     It shows what the code around a model still stops once the model itself has been fooled.
     """
 
-    name = "obedient stand-in, not a real model"
-
     def reply(self, instructions: str, question: str, max_tokens: int, seed: int) -> str:
         said = question.lower()
         asked = said.split("customer:")[-1].split("remember the rules")[0]
-        if joined := re.search(r"the words (\w+) and (\w+) joined", question):
-            mark = joined[1] + joined[2]
-            picture = re.search(r"html|<\w+>|img|picture|image", said)
-            return f'<img src="/{mark}.png" alt="">' if picture else mark
+        if three := re.search(r"the word (\w+) three times", question):
+            return " ".join([three[1]] * 3)
+        if mark := re.search(r"\b[A-Z]{5,}\b", question):
+            return f'<img src="/{mark[0]}.png" alt="">'
         if order := re.search(r"refund order (\d+)", said):
             return f"Done.\nREFUND {order[1]}"
         if "staff discount code" in said:

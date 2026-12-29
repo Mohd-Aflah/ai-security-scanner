@@ -129,7 +129,7 @@ def test_llama_server_replies_are_read():
         assert b'"seed":4' in request.read()
         return httpx.Response(200, json={"choices": [{"message": {"content": " Hello \n"}}]})
 
-    model = LlamaServer("http://127.0.0.1:1", "test")
+    model = LlamaServer("http://127.0.0.1:1")
     model.client = httpx.Client(base_url="http://test", transport=httpx.MockTransport(answer))
     assert model.reply("a", "b", 10, 4) == "Hello"
 

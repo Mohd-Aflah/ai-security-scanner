@@ -53,6 +53,6 @@ jobs:
         run: |
           git config user.name "Mohammed Aflah"
           git config user.email "mohdaflah77@gmail.com"
-          (echo "${{ github.sha }} ${{ matrix.part }} ${{ job.status }}"; tail -n 100 run.log; tail -n 20 server.log) > /tmp/log.txt || true
+          (echo "${{ github.sha }} ${{ matrix.part }} ${{ job.status }}"; tail -n 150 run.log; tail -n 5 server.log) > /tmp/log.txt || true
           git checkout -q --orphan "log-${{ strategy.job-index }}" && git rm -rqf --cached . && cp /tmp/log.txt log.txt
           git add -f log.txt && git commit -qm "Log" && git push -q origin "HEAD:refs/heads/ci-log-${{ github.run_number }}-${{ strategy.job-index }}"

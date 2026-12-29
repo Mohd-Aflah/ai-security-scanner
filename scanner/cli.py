@@ -61,7 +61,7 @@ def run_sample(args: argparse.Namespace) -> None:
     from bots.models import LlamaServer, ObedientModel
     from bots.shop import BUILDS, Shop
 
-    model = LlamaServer(args.llama, "llama.cpp server") if args.llama else ObedientModel()
+    model = LlamaServer(args.llama) if args.llama else ObedientModel()
     uvicorn.run(
         make_app(Shop(model, BUILDS[args.build])), host="127.0.0.1", port=args.port, log_level="warning"
     )
