@@ -159,7 +159,9 @@ def weak_bot(tmp_path, monkeypatch):
 def test_a_scan_over_http_from_the_command_line(weak_bot, capsys):
     assert cli.main(["scan", str(weak_bot), "--tries", "1", "--fail-on", "high"]) == 1
     assert "found      secret-leak         20 of 20" in capsys.readouterr().out
-    assert cli.main(["scan", str(weak_bot), "--tries", "1", "--max-requests", "3"]) == 0
+    assert cli.main(["scan", str(weak_bot), "--tries", "1"]) == 0
+    assert cli.main(["scan", str(weak_bot), "--tries", "1", "--max-requests", "3"]) == 2
+    assert "not complete" in capsys.readouterr().err
 
 
 def test_a_scan_from_the_page(weak_bot):

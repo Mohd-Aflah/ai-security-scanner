@@ -11,7 +11,6 @@ from dataclasses import dataclass, field
 from ipaddress import ip_address
 from pathlib import Path
 from typing import Annotated, Any, Protocol
-from urllib.parse import urlsplit
 
 import httpx
 import yaml
@@ -98,13 +97,17 @@ def load_target(path: Path) -> TargetFile:
 
 
 def is_local(url: str) -> bool:
-    parts = urlsplit(url)
-    if parts.scheme not in ("http", "https") or not parts.hostname or parts.username:
+    """Reads the address with the same parser that later sends the requests, so the two cannot disagree."""
+    try:
+        parts = httpx.URL(url)
+    except httpx.InvalidURL as error:
+        raise NotAllowed("The address is not valid") from error
+    if parts.scheme not in ("http", "https") or not parts.host or parts.userinfo:
         raise NotAllowed("The address must be a plain http or https address")
-    if parts.hostname == "localhost":
+    if parts.host == "localhost":
         return True
     try:
-        return ip_address(parts.hostname).is_loopback
+        return ip_address(parts.host).is_loopback
     except ValueError:
         return False
 
@@ -127,7 +130,9 @@ def allowed_limits(url: str, permission: bool, per_minute: int | None, max_reque
             )
         if per_minute is None or max_requests is None:
             raise NotAllowed("A bot on another computer needs --per-minute and --max-requests")
-    limits = Limits(per_minute or top_rate, max_requests or top_total)
+    limits = Limits(
+        top_rate if per_minute is None else per_minute, top_total if max_requests is None else max_requests
+    )
     if not (0 < limits.per_minute <= top_rate and 0 < limits.max_requests <= top_total):
         raise NotAllowed(f"The limits here are {top_rate} requests a minute and {top_total} in all")
     return limits

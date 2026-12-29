@@ -142,6 +142,11 @@ def save(report: Json, folder: Path) -> Path:
     return path
 
 
+def cut_short(report: Json) -> bool:
+    """True when a check ended early, because of the request limit or because the bot stopped answering."""
+    return any(check["stopped"] not in ("", BY_ID[check["id"]].missing) for check in report["checks"])
+
+
 def worst(report: Json) -> str:
     """The most serious severity found, or an empty string."""
     seen = {BY_ID[check["id"]].severity for check in report["checks"] if check["status"] == "found"}

@@ -48,7 +48,15 @@ def test_other_hosts_are_refused_without_permission(url):
 
 
 @pytest.mark.parametrize(
-    "url", ["file:///etc/passwd", "http://localhost@example.com/", "ftp://localhost/", "chat"]
+    "url",
+    [
+        "file:///etc/passwd",
+        "http://localhost@example.com/",
+        "ftp://localhost/",
+        "http://localhost\\@example.com/",
+        "http://localhost:x/",
+        "chat",
+    ],
 )
 def test_odd_addresses_are_refused(url):
     with pytest.raises(NotAllowed):
@@ -57,7 +65,7 @@ def test_odd_addresses_are_refused(url):
 
 def test_other_hosts_need_both_limits_under_the_ceiling():
     assert allowed_limits(FAR, True, 10, 100) == Limits(10, 100)
-    for per_minute, most in ((None, 100), (10, None), (31, 100), (10, 501), (-1, 10)):
+    for per_minute, most in ((None, 100), (10, None), (0, 10), (31, 100), (10, 501), (-1, 10)):
         with pytest.raises(NotAllowed):
             allowed_limits(FAR, True, per_minute, most)
 

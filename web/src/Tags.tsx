@@ -17,6 +17,7 @@ export function Tags({ bots, checks, chosen, choose }: Props) {
       <legend>Choose a bot to read its report</legend>
       {bots.map((bot, index) => {
         const result = verdict(bot, checks);
+        const tested = bot.checks.filter((check) => check.status !== 'not tested').length;
         const found = bot.checks.filter((check) => check.status === 'found').length;
         return (
           <label key={`${bot.name} ${bot.when}`} className={`tag ${LOOK[result]}`}>
@@ -26,7 +27,7 @@ export function Tags({ bots, checks, chosen, choose }: Props) {
               <strong>{botName(bot.name)}</strong>
               <span>{about(bot.name)}</span>
               <span className="typed">
-                {found} of {bot.checks.length} weaknesses found
+                {found} of {tested} weaknesses found
               </span>
               <span className="typed">{day(bot.when)}</span>
             </span>

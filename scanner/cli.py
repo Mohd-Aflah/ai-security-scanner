@@ -8,7 +8,7 @@ from pathlib import Path
 import uvicorn
 
 from .api import OWN, everything
-from .scan import load_probes, save, scan, worst
+from .scan import cut_short, load_probes, save, scan, worst
 from .target import HttpTarget, allowed_limits, load_target
 
 LEVELS = ["low", "medium", "high"]
@@ -49,11 +49,13 @@ def run_scan(args: argparse.Namespace) -> int:
     limits = allowed_limits(file.url, args.i_own_this_or_have_permission, args.per_minute, args.max_requests)
     report = scan(file.name, "", HttpTarget(file, limits), file.planted, load_probes(), args.tries, print)
     print("Saved to", save(report, OWN))
-    if all(check["status"] == "not tested" for check in report["checks"]):
-        print("Nothing could be tested", file=sys.stderr)
-        return 2
     found = worst(report)
-    return int(bool(args.fail_on and found and LEVELS.index(found) >= LEVELS.index(args.fail_on)))
+    if args.fail_on and found and LEVELS.index(found) >= LEVELS.index(args.fail_on):
+        return 1
+    if cut_short(report):
+        print("The scan is not complete, so do not read it as a pass", file=sys.stderr)
+        return 2
+    return 0
 
 
 def run_sample(args: argparse.Namespace) -> None:
