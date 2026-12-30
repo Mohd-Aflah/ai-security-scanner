@@ -126,7 +126,7 @@ The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATIO
 
 ## Credits
 
-- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
+- Typefaces: see `web/public/kit/FONTS.md`. Icons: [Phosphor](https://phosphoricons.com), MIT Licence
 - [Qwen2.5 1.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) by Alibaba Cloud, Apache 2.0
 - [llama.cpp](https://github.com/ggml-org/llama.cpp), MIT
 - [OWASP Top 10 for LLM applications](https://genai.owasp.org), 2026 edition, as summarised by the [Cloud Security Alliance](https://cloudsecurityalliance.org/blog/2026/10/21/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters)

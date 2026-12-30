@@ -4,6 +4,7 @@
   "url": "https://scanner.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/ai-security-scanner",
   "hue": 12,
+  "theme": "dark",
   "note": "The sample shop and all its codes are invented. The public page shows a saved scan.",
   "packages": "web",
   "out": "web/public",
