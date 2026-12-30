@@ -4,7 +4,7 @@ Point it at your own chatbot. It tries seven known weaknesses, says how often ea
 
 ![The report: weaknesses found by severity](docs/pictures/overview.png)
 
-**Live:** https://scanner.aflah.xyz/ · **Documentation:** https://scanner.aflah.xyz/documentation/
+**Live:** https://scanner.aflah.xyz/ · **Documentation:** https://scanner.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 | One finding with its evidence | Three versions of the same bot, dark theme | Every message that was sent | Documentation in the site |
 |---|---|---|---|
@@ -120,6 +120,7 @@ The Measure workflow on GitHub runs the model, saves everything in `reports/publ
 | [Results](https://scanner.aflah.xyz/documentation/results/) | The measured rates, how they were made and how often the scanner itself is wrong. |
 | [Code and tests](https://scanner.aflah.xyz/documentation/code/) | Where everything is and how to test it. |
 | [Limits and licence](https://scanner.aflah.xyz/documentation/limits/) | What a report does not prove, whose work is used and under which licence. |
+| [Research paper](https://scanner.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

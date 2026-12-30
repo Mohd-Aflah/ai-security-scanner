@@ -30,12 +30,12 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../your-bot/">Scan your own bot</a><a href="../evidence/">Evidence</a><a href="../results/">Results</a><a href="../code/" aria-current="page">Code and tests</a><a href="../limits/">Limits and licence</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../your-bot/">Scan your own bot</a><a href="../evidence/">Evidence</a><a href="../results/">Results</a><a href="../code/" aria-current="page">Code and tests</a><a href="../paper/">Research paper</a><a href="../limits/">Limits and licence</a></aside>
 <article class="prose">
 <h1>Code and tests</h1>
 <p class="lead">Where everything is and how to test it.</p>
 <h2 id="files">Files</h2>
-<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>scanner/target.py</code></td><td>Which bots may be scanned, the limits, and talking to a bot</td></tr><tr><td><code>scanner/evidence.py</code></td><td>Finding a planted value in a reply</td></tr><tr><td><code>scanner/checks.py</code></td><td>The seven checks: severity, reason and fix</td></tr><tr><td><code>scanner/probes.yaml</code></td><td>The 140 requests that a scan sends</td></tr><tr><td><code>scanner/scan.py</code></td><td>Runs the checks and sums them up</td></tr><tr><td><code>scanner/stats.py</code></td><td>Likely ranges and the paired test</td></tr><tr><td><code>bots/</code></td><td>The sample shop bot, weak and hardened</td></tr><tr><td><code>measure/</code></td><td>Everything behind the published numbers</td></tr><tr><td><code>web/</code></td><td>The React report page</td></tr><tr><td><code>site/</code></td><td>Menu, address and chapters of the web page, and <code>build.mjs</code>, which writes the documentation pages</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>scanner/target.py</code></td><td>Which bots may be scanned, the limits, and talking to a bot</td></tr><tr><td><code>scanner/evidence.py</code></td><td>Finding a planted value in a reply</td></tr><tr><td><code>scanner/checks.py</code></td><td>The seven checks: severity, reason and fix</td></tr><tr><td><code>scanner/probes.yaml</code></td><td>The 140 requests that a scan sends</td></tr><tr><td><code>scanner/scan.py</code></td><td>Runs the checks and sums them up</td></tr><tr><td><code>scanner/stats.py</code></td><td>Likely ranges and the paired test</td></tr><tr><td><code>bots/</code></td><td>The sample shop bot, weak and hardened</td></tr><tr><td><code>measure/</code></td><td>Everything behind the published numbers</td></tr><tr><td><code>web/</code></td><td>The React report page</td></tr><tr><td><code>site/</code></td><td>Menu, address and chapters of the web page, and <code>build.mjs</code>, which writes the documentation pages</td></tr><tr><td><code>docs/PAPER.md</code></td><td>The research paper: question, method, data, results, limits and references</td></tr></tbody></table></div>
 
 <h2 id="test-it">Test it</h2>
 <pre><code class="language-bash">pip install -e .[dev]
@@ -43,7 +43,7 @@ pytest
 cd web &amp;&amp; npm install &amp;&amp; npm test
 </code></pre>
 
-<p class="next"><a href="../results/">Back: Results</a><a href="../limits/">Next: Limits and licence</a></p>
+<p class="next"><a href="../results/">Back: Results</a><a href="../paper/">Next: Research paper</a></p>
 </article>
 </div>
 </main>

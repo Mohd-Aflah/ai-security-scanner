@@ -14,6 +14,7 @@
 | `measure/` | Everything behind the published numbers |
 | `web/` | The React report page |
 | `site/` | Menu, address and chapters of the web page, and `build.mjs`, which writes the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 
 ## Describing your bot
 
