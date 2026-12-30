@@ -13,6 +13,7 @@
 | `bots/` | The sample shop bot, weak and hardened |
 | `measure/` | Everything behind the published numbers |
 | `web/` | The React report page |
+| `site/` | Menu, address and chapters of the web page, and `build.mjs`, which writes the documentation pages |
 
 ## Describing your bot
 

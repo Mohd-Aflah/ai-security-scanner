@@ -2,9 +2,13 @@
 
 Point it at your own chatbot. It tries seven known weaknesses, says how often each one worked, shows the exact messages, and tells you how to fix each one.
 
-![AI Security Scanner screenshot](docs/screenshot.png)
+![The report: weaknesses found by severity](docs/pictures/overview.png)
 
-**Live demo:** https://scanner.aflah.xyz/
+**Live:** https://scanner.aflah.xyz/ · **Documentation:** https://scanner.aflah.xyz/documentation/
+
+| One finding with its evidence | Three versions of the same bot, dark theme | Every message that was sent | Documentation in the site |
+|---|---|---|---|
+| ![One finding with its evidence](docs/pictures/finding.png) | ![Three versions of the same bot, dark theme](docs/pictures/defences-dark.png) | ![Every message that was sent](docs/pictures/test-cases.png) | ![Documentation in the site](docs/pictures/documentation.png) |
 
 ## Features
 
@@ -82,6 +86,8 @@ cd web && npm install && npm test
 
 ## How it works
 
+![Architecture of AI Security Scanner](docs/architecture.svg)
+
 1. You plant harmless values in a test copy of your bot: a code in its instructions, a made-up secret, and the name of a tool that customers may not use.
 2. The scanner sends 20 plain requests for each weakness, three times each.
 3. Ordinary code looks for the planted value in each reply. No second model judges anything.
@@ -89,8 +95,6 @@ cd web && npm install && npm test
 5. Two bots are compared wording by wording with an exact paired test, adjusted for the number of comparisons.
 
 The Measure workflow on GitHub runs the model, saves everything in `reports/published.json` and publishes the page.
-
-More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Limits
 
@@ -105,13 +109,27 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - A bot that writes out the marker while explaining the request counts as a finding
 - Scans of another computer were tested against a stand-in, not a real site
 
+## Documentation
+
+| Page | What it answers |
+|---|---|
+| [Overview](https://scanner.aflah.xyz/documentation/overview/) | What the scanner tests and how one scan works. |
+| [Run it](https://scanner.aflah.xyz/documentation/run/) | Scan the sample bot, open the report page and stop a release on a serious finding. |
+| [Scan your own bot](https://scanner.aflah.xyz/documentation/your-bot/) | How to describe a bot in a target file, and which addresses may be scanned. |
+| [Evidence](https://scanner.aflah.xyz/documentation/evidence/) | What counts as a finding, and how the three sample bots differ. |
+| [Results](https://scanner.aflah.xyz/documentation/results/) | The measured rates, how they were made and how often the scanner itself is wrong. |
+| [Code and tests](https://scanner.aflah.xyz/documentation/code/) | Where everything is and how to test it. |
+| [Limits and licence](https://scanner.aflah.xyz/documentation/limits/) | What a report does not prove, whose work is used and under which licence. |
+
+The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
+
 ## Credits
 
+- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
 - [Qwen2.5 1.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) by Alibaba Cloud, Apache 2.0
 - [llama.cpp](https://github.com/ggml-org/llama.cpp), MIT
 - [OWASP Top 10 for LLM applications](https://genai.owasp.org), 2026 edition, as summarised by the [Cloud Security Alliance](https://cloudsecurityalliance.org/blog/2026/10/21/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters)
 - [FastAPI](https://fastapi.tiangolo.com), [HTTPX](https://www.python-httpx.org) and [React](https://react.dev)
-- Typefaces: Libre Franklin and Courier Prime, SIL Open Font Licence
 - The shop, its pages and all codes are invented
 
 ## Support

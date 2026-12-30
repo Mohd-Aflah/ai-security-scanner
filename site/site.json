@@ -1,0 +1,37 @@
+{
+  "name": "AI Security Scanner",
+  "description": "Tests a chatbot for seven known weaknesses, says how often each one worked, shows the exact messages and explains the fix.",
+  "url": "https://scanner.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/ai-security-scanner",
+  "hue": 12,
+  "note": "The sample shop and all its codes are invented. The public page shows a saved scan.",
+  "packages": "web",
+  "out": "web/public",
+  "index": "web/index.html",
+  "nav": [
+    {
+      "name": "Report",
+      "items": [
+        { "label": "Overview", "icon": "shield", "view": "overview" },
+        { "label": "Findings", "icon": "bug", "view": "findings" },
+        { "label": "Test cases", "icon": "list", "view": "cases" }
+      ]
+    },
+    {
+      "name": "Proof",
+      "items": [
+        { "label": "Defences compared", "icon": "compare", "view": "defences" },
+        { "label": "Method", "icon": "gauge", "view": "method" }
+      ]
+    }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "What the scanner tests and how one scan works.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "run", "title": "Run it", "lead": "Scan the sample bot, open the report page and stop a release on a serious finding.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Exit codes"]] },
+    { "slug": "your-bot", "title": "Scan your own bot", "lead": "How to describe a bot in a target file, and which addresses may be scanned.", "parts": [["docs/DOCUMENTATION.md", "Describing your bot"], ["docs/DOCUMENTATION.md", "Safety rules"]] },
+    { "slug": "evidence", "title": "Evidence", "lead": "What counts as a finding, and how the three sample bots differ.", "parts": [["docs/DOCUMENTATION.md", "What counts as evidence"], ["docs/DOCUMENTATION.md", "The three sample bots"]] },
+    { "slug": "results", "title": "Results", "lead": "The measured rates, how they were made and how often the scanner itself is wrong.", "parts": [["README.md", "Results"], ["docs/DOCUMENTATION.md", "How the numbers were made"], ["docs/DOCUMENTATION.md", "The measurement was run twice"]] },
+    { "slug": "code", "title": "Code and tests", "lead": "Where everything is and how to test it.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "limits", "title": "Limits and licence", "lead": "What a report does not prove, whose work is used and under which licence.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"], ["docs/DOCUMENTATION.md", "Support"]] }
+  ]
+}

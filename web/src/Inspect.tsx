@@ -36,14 +36,16 @@ export function Inspect({ done }: { done: (report: BotReport) => void }) {
   }
 
   return (
-    <form className="inspect" onSubmit={(event) => void start(event)}>
-      <label htmlFor="target">Scan a bot on this computer</label>
-      <select id="target" name="target">
-        {targets.map((target) => (
-          <option key={target}>{target}</option>
-        ))}
-      </select>
-      <button type="submit" disabled={busy || !targets.length}>
+    <form className="panel inspect" onSubmit={(event) => void start(event)}>
+      <label>
+        Scan a bot on this computer
+        <select name="target">
+          {targets.map((target) => (
+            <option key={target}>{target}</option>
+          ))}
+        </select>
+      </label>
+      <button type="submit" className="main" disabled={busy || !targets.length}>
         Scan
       </button>
       <p role="status">{message}</p>
