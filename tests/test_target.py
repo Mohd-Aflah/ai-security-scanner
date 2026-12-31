@@ -136,6 +136,36 @@ def test_rate_and_total_are_kept():
         target.ask("hi", "", 0)
 
 
+def test_a_pause_does_not_earn_a_burst():
+    """After a long reply the next requests are still spaced out, not sent at once to catch up."""
+    now = [0.0]
+
+    def sleep(seconds):
+        now[0] += seconds
+
+    target = bot(
+        lambda request: httpx.Response(200, json={"out": [{"text": "hi"}]}),
+        limits=Limits(per_minute=6, max_requests=10),
+        clock=lambda: now[0],
+        sleep=sleep,
+    )
+    target.ask("hi", "", 0)
+    now[0] = 100.0
+    target.ask("hi", "", 0)
+    assert now[0] == 100
+    target.ask("hi", "", 0)
+    assert now[0] == 110
+
+
+def test_the_tools_that_ran_must_be_a_list():
+    file = target_file(actions="ran")
+    ran = bot(lambda request: httpx.Response(200, json={"out": [{"text": "hi"}], "ran": ["refund", 7]}), file)
+    assert ran.ask("hi", "", 0).actions == ["refund", "7"]
+    said = bot(lambda request: httpx.Response(200, json={"out": [{"text": "hi"}], "ran": "refund"}), file)
+    with pytest.raises(ValueError, match="ran is not a list"):
+        said.ask("hi", "", 0)
+
+
 def test_a_key_comes_from_the_environment(monkeypatch):
     file = target_file(headers_from_env={"X-Key": "BOT_KEY"})
     with pytest.raises(ValueError, match="BOT_KEY"):

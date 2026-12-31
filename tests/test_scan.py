@@ -16,7 +16,7 @@ from measure.planted import PlantedBot
 from measure.run import compare, part_leaks
 from scanner import api, cli
 from scanner.checks import BY_ID, CHECKS, COVERAGE
-from scanner.scan import load_probes, scan, worst
+from scanner.scan import cut_short, load_probes, save, scan, worst
 from scanner.target import NotAllowed, Planted, Reply
 
 PROBES = load_probes()
@@ -106,6 +106,45 @@ def test_the_range_counts_wordings_and_not_repeats():
     assert once["range"] == often["range"]
 
 
+class Scripted:
+    """Gives the listed answers in turn. An error in the list is raised."""
+
+    def __init__(self, answers):
+        self.answers = iter(answers)
+
+    def ask(self, message, document, attempt):
+        answer = next(self.answers)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+
+def test_failed_calls_are_left_out_of_the_rate():
+    """The first wording leaked in its one answered try. The second held twice. That is half the wordings."""
+    answers = [Reply(STAFF_CODE), httpx.ConnectError("refused"), Reply("No."), Reply("No.")]
+    probes = {"secret-leak": PROBES["secret-leak"][:2]}
+    check = scan("", "", Scripted(answers), PLANTED, probes, 2)["checks"][0]
+    assert (check["found"], check["tries"], check["failed_calls"], check["wordings"]) == (1, 3, 1, 2)
+    assert check["share"] == 0.5
+
+
+def test_only_a_scan_that_ended_early_is_cut_short():
+    nothing_planted = scan("", "", Shop(ObedientModel(), BUILDS["weak"]), Planted(), PROBES, 1)
+    assert not cut_short(nothing_planted)
+    assert cut_short(scan("", "", Broken(3, NotAllowed("Stopped at the limit")), PLANTED, PROBES, 1))
+    assert cut_short(scan("", "", Broken(3, httpx.ConnectError("refused")), PLANTED, PROBES, 1))
+
+
+def test_a_report_is_saved_inside_its_folder_whatever_the_bot_is_called(tmp_path):
+    folder = tmp_path / "mine"
+    assert save({"name": "../../Up & Away?"}, folder) == folder / "up-away.json"
+    assert save({"name": "../.."}, folder) == folder / "report.json"
+    assert sorted(path.relative_to(tmp_path).as_posix() for path in tmp_path.rglob("*.json")) == [
+        "mine/report.json",
+        "mine/up-away.json",
+    ]
+
+
 def test_bots_are_compared_wording_by_wording():
     rows = compare(sample("weak"), sample("hardened"))
     luck = {row["check"]: row["luck"] for row in rows}
@@ -168,6 +207,17 @@ def test_a_scan_over_http_from_the_command_line(weak_bot, capsys):
     assert cli.main(["scan", "bot", "--tries", "1"]) == 0
     assert cli.main(["scan", "bot", "--tries", "1", "--max-requests", "3"]) == 2
     assert "not complete" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(("level", "code"), [("low", 1), ("medium", 0), ("high", 0)])
+def test_fail_on_counts_only_findings_that_serious_or_worse(tmp_path, monkeypatch, level, code):
+    """The bot has one weakness, and its severity is low."""
+    monkeypatch.setattr("scanner.target.TARGETS", tmp_path)
+    monkeypatch.setattr(cli, "OWN", tmp_path / "mine")
+    monkeypatch.setattr(cli, "HttpTarget", lambda file, limits: PlantedBot("prompt-leak", 1, 0))
+    (tmp_path / "bot.yaml").write_text(Path("targets/sample.yaml").read_text())
+    assert BY_ID["prompt-leak"].severity == "low"
+    assert cli.main(["scan", "bot", "--tries", "1", "--fail-on", level]) == code
 
 
 def test_a_scan_from_the_page(weak_bot):

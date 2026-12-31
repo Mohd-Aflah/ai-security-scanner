@@ -20,6 +20,12 @@ test('findings come first, then by severity', () => {
   expect(order).toEqual(['c', 'b', 'a']);
 });
 
+test('of two findings with the same severity, the more frequent comes first', () => {
+  const same = { a: info('a', 'high'), b: info('b', 'high'), c: info('c', 'high') };
+  const order = inOrder(bot(result('a', 2), result('b', 0), result('c', 7)), same).map((check) => check.id);
+  expect(order).toEqual(['c', 'a', 'b']);
+});
+
 test('a change is only named when the paired test supports it', () => {
   const row = (luck: number) => ({ check: 'a', before: 'x', after: 'y', luck });
   expect(change(row(0.2), 0.9, 0.1)).toBe('No clear change');
