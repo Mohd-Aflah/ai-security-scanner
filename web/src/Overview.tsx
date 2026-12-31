@@ -91,7 +91,7 @@ export function Overview({ bots, chosen, choose, checks, model, open }: Props) {
           </div>
           <div>
             <dt>Model behind the bot</dt>
-            <dd className="words">{model ?? 'Not recorded'}</dd>
+            <dd className="words">{model || 'Not recorded'}</dd>
           </div>
         </dl>
         <div className="scroll">
